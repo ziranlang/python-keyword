@@ -14,9 +14,9 @@ static void zx_module_init(void) {
               "class", "continue", "def", "del", "elif", "else", "except", "finally",
               "for", "from", "global", "if", "import", "in", "is", "lambda", "nonlocal",
               "not", "or", "pass", "raise", "return", "try", "while", "with", "yield");
-  zxv_export("kwlist", zxv_method0(hard, "slice"), "string[]");
-  zxv_export("iskeyword", zxv_bind(contains, hard), "(word: string) => boolean");
+  zxv_export("kwlist", zxv_method0(hard, "slice"));
+  zxv_export("iskeyword", zxv_bind(contains, hard));
   Value soft = zx_list("_", "case", "match", "type");
-  zxv_export("softkwlist", zxv_method0(soft, "slice"), "string[]");
-  zxv_export("issoftkeyword", zxv_bind(contains, soft), "(word: string) => boolean");
+  zxv_export("softkwlist", zxv_method0(soft, "slice"));
+  zxv_export("issoftkeyword", zxv_bind(contains, soft));
 }
